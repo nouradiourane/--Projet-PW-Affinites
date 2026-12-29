@@ -27,29 +27,22 @@ class Profil
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
-    // Petite phrase de présentation du profil (facultative).
-    #[ORM\Column(length: 120, nullable: true)]
-    private ?string $accroche = null;
-
     #[ORM\Column]
     private ?\DateTimeImmutable $dateInscription = null;
 
     #[ORM\Column]
     private ?bool $actif = null;
-
     // À la création, le profil est actif et sa date d'inscription est initialisée.
     public function __construct()
     {
         $this->dateInscription = new \DateTimeImmutable();
         $this->actif = true;
     }
-
     // L'âge est calculé à partir de la date de naissance, il n'est pas stocké en base.
     public function getAge(): int
     {
         return $this->dateNaissance->diff(new \DateTimeImmutable())->y;
     }
-
     public function getId(): ?int
     {
         return $this->id;
@@ -99,18 +92,6 @@ class Profil
     public function setDescription(string $description): static
     {
         $this->description = $description;
-
-        return $this;
-    }
-
-    public function getAccroche(): ?string
-    {
-        return $this->accroche;
-    }
-
-    public function setAccroche(?string $accroche): static
-    {
-        $this->accroche = $accroche;
 
         return $this;
     }
