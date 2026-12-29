@@ -1,7 +1,8 @@
+version: '3.8'
 
 services:
   app:
-    build: .
+    build: .  # Utilise le Dockerfile dans le même répertoire
     container_name: symfony_app
     working_dir: /var/www
     volumes:
@@ -36,12 +37,13 @@ services:
     image: phpmyadmin:latest
     restart: always
     ports:
-      - "8081:80"
+      - "8081:80"  # Accède à phpMyAdmin via http://localhost:8081
     environment:
-      PMA_HOST: db
-      PMA_USER: user
-      PMA_PASSWORD: password
+      PMA_HOST: db  # Indique le nom du service de base de données
+      PMA_USER: user  # Utilisateur MySQL
+      PMA_PASSWORD: password  # Mot de passe MySQL
 
 volumes:
   db_data:
-    driver: local
+    external: true
+    name: ressources_db_data
