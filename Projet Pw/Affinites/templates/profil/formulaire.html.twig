@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Profil – Affinités
+{% endblock %}
+
+{% block body %}
+
+    <h1>{{ titre }}</h1>
+
+    {% for erreur in erreurs %}
+        <p>{{ erreur }}</p>
+    {% endfor %}
+
+    {# Le même formulaire sert à la création et à la modification d'un profil. #}
+    <form method="POST" action="{{ path(action, parametres) }}">
+
+        {# Jeton vérifié côté contrôleur avant d'enregistrer les données. #}
+        <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+
+        <p>
+            <label>Pseudo</label>
+            <input type="text" name="pseudo" value="{{ valeurs.pseudo|default('') }}">
+        </p>
+
+        <p>
+            <label>Date de naissance</label>
+            <input type="date" name="dateNaissance" value="{{ valeurs.dateNaissance|default('') }}">
+        </p>
+
+        <p>
+            <label>Ville</label>
+            <input type="text" name="ville" value="{{ valeurs.ville|default('') }}">
+        </p>
+
+        <p>
+            <label>Présentation</label>
+            <textarea name="description">{{ valeurs.description|default('') }}</textarea>
+        </p>
+
+        <button type="submit">Enregistrer</button>
+
+    </form>
+
+    <a href="{{ path('profil_index') }}">Retour à la liste</a>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Profil de {{ profil.pseudo }}
+{% endblock %}
+
+{% block body %}
+
+    <h1>Profil de {{ profil.pseudo }}</h1>
+
+    {# Informations principales du profil sélectionné. #}
+    <div class="profil-card">
+
+        <h2>{{ profil.pseudo }}</h2>
+
+        <p>Âge : {{ profil.age }} ans</p>
+
+        <p>Ville : {{ profil.ville }}</p>
+
+        <p>Description : {{ profil.description }}</p>
+
+        <p>
+            Date d'inscription :
+            {{ profil.dateInscription|date('d/m/Y à H:i') }}
+        </p>
+        {# On affiche un seul statut, en donnant la priorité au match. #}
+        {% if match %}
+            <p class="badge">C'est un match !</p>
+        {% elseif envoye %}
+            <p class="badge">Vous lui avez envoyé un cœur</p>
+        {% elseif recu %}
+            <p class="badge">Ce profil vous a envoyé un cœur</p>
+        {% endif %}
+
+    </div>
+    {% if profilCourant and profilCourant.id != profil.id and not envoye %}
+        {% include 'profil/_bouton_coeur.html.twig' %}
+    {% endif %}
+    <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
+    <a href="{{ path('profil_index') }}">← Retour à la liste</a>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+
+/* Style général */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fafafa;
+}
+
+/* Barre de navigation */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: lightblue;
+    padding: 15px;
+}
+
+nav strong {
+    font-size: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+}
+
+nav a.active {
+    font-weight: bold;
+    color: darkblue;
+}
+
+nav form {
+    margin: 0;
+}
+
+nav button {
+    cursor: pointer;
+}
+
+.connected-user {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Tableaux */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: lightblue;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: #f3d9e5;
+    color: #8a2455;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge-info {
+    background-color: lightblue;
+}
+
+.badge-success {
+    background-color: lightgreen;
+}
+
+.badge-warning {
+    background-color: orange;
+}
+
+/* Cartes des profils */
+.profil-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.profil-card h2 {
+    color: #333;
+}
+
+/* Messages flash */
+.flash {
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Pied de page */
+footer {
+    margin-top: 30px;
+    padding: 15px;
+    text-align: center;
+    color: #666;
+}

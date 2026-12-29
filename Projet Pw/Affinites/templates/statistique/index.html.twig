@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Statistiques{% endblock %}
+
+{% block body %}
+
+    <h1>Statistiques</h1>
+
+    <p>Nombre de profils actifs : {{ nombreProfils }}</p>
+
+    <p>Nombre total de cœurs : {{ nombreCoeurs }}</p>
+
+    {# Ces tableaux utilisent les résultats regroupés dans le repository. #}
+    <h2>Nombre de profils actifs par ville</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ville</th>
+                <th>Nombre de profils</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for ligne in parVille %}
+                <tr>
+                    <td>{{ ligne.ville }}</td>
+                    <td>{{ ligne.nombre }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2">Aucune donnée disponible.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# Classement basé sur le nombre de cœurs reçus par chaque profil. #}
+    <h2>Les profils les plus aimés</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Pseudo</th>
+                <th>Nombre de cœurs reçus</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for ligne in plusAimes %}
+                <tr>
+                    <td>{{ ligne.pseudo }}</td>
+                    <td>{{ ligne.nombre }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2">Aucune donnée disponible.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

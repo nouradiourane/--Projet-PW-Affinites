@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <title>{% block title %}Affinités{% endblock %}</title>
+
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=4">
+    {% endblock %}
+</head>
+
+<body>
+
+    {# Barre de navigation commune aux différentes pages. #}
+
+    <nav>
+        <strong>Affinités</strong>
+
+        {% set route = app.request.attributes.get('_route') %}
+
+        <a href="{{ path('profil_index') }}"
+           class="{{ route == 'profil_index' ? 'active' : '' }}">
+            Profils
+        </a>
+
+        {% if app.session.get('profil_pseudo') %}
+
+            <a href="{{ path('profil_decouvrir') }}"
+               class="{{ route == 'profil_decouvrir' ? 'active' : '' }}">
+                Découvrir
+            </a>
+
+            <a href="{{ path('coeur_mes_coeurs') }}"
+               class="{{ route == 'coeur_mes_coeurs' ? 'active' : '' }}">
+                Mes cœurs
+            </a>
+
+        {% endif %}
+
+        <a href="{{ path('stats_index') }}"
+           class="{{ route == 'stats_index' ? 'active' : '' }}">
+            Statistiques
+        </a>
+
+        {% if app.session.get('profil_pseudo') %}
+
+            <a href="{{ path('demo_connexion') }}">
+                Changer de profil
+            </a>
+
+            <form method="POST" action="{{ path('demo_deconnexion') }}">
+                <button type="submit">Déconnexion</button>
+            </form>
+
+            <span class="connected-user">
+                Connecté·e :
+                <strong>{{ app.session.get('profil_pseudo') }}</strong>
+            </span>
+
+        {% else %}
+
+            <a href="{{ path('demo_connexion') }}">
+                Choisir un profil
+            </a>
+
+        {% endif %}
+    </nav>
+
+    {# Les messages flash sont affichés après une action (création, suppression...). #}
+    {% for message in app.flashes('success') %}
+        <div class="flash flash-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="flash flash-error">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {# Chaque page remplace ce bloc par son propre contenu. #}
+    {% block body %}
+    {% endblock %}
+
+    {% block javascripts %}
+    {% endblock %}
+
+    <footer>
+        © {{ 'now'|date('Y') }} Affinités
+    </footer>
+
+</body>
+</html>
